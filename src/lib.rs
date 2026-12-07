@@ -40,11 +40,17 @@ pub struct GameEngine {
 
 impl GameEngine {
     pub fn new(name: impl Into<String>) -> Self {
-        Self { name: name.into(), units: BTreeMap::new(), resources: BTreeMap::new() }
+        Self {
+            name: name.into(),
+            units: BTreeMap::new(),
+            resources: BTreeMap::new(),
+        }
     }
 
     pub fn add_unit(&mut self, u: Unit) -> Result<(), GameError> {
-        if u.name.trim().is_empty() { return Err(GameError::EmptyName); }
+        if u.name.trim().is_empty() {
+            return Err(GameError::EmptyName);
+        }
         let id = u.id.clone();
         if self.units.contains_key(&id) {
             return Err(GameError::DuplicateUnit(id.clone()));
@@ -53,15 +59,21 @@ impl GameEngine {
         Ok(())
     }
 
-    pub fn unit_count(&self) -> usize { self.units.len() }
+    pub fn unit_count(&self) -> usize {
+        self.units.len()
+    }
 
-    pub fn get_unit(&self, id: &str) -> Option<&Unit> { self.units.get(id) }
+    pub fn get_unit(&self, id: &str) -> Option<&Unit> {
+        self.units.get(id)
+    }
 
     pub fn add_resource(&mut self, name: String, amount: u32) {
         *self.resources.entry(name).or_insert(0) += amount;
     }
 
-    pub fn get_resource(&self, name: &str) -> Option<u32> { self.resources.get(name).copied() }
+    pub fn get_resource(&self, name: &str) -> Option<u32> {
+        self.resources.get(name).copied()
+    }
 }
 
 #[cfg(test)]
@@ -78,7 +90,13 @@ mod tests {
     #[test]
     fn test_add_aaa() {
         let mut g = GameEngine::new("My Game");
-        let u = Unit { id: "u1".into(), name: "soldier".into(), unit_type: "infantry".into(), health: 100, attack: 10 };
+        let u = Unit {
+            id: "u1".into(),
+            name: "soldier".into(),
+            unit_type: "infantry".into(),
+            health: 100,
+            attack: 10,
+        };
         g.add_unit(u).unwrap();
         assert_eq!(g.unit_count(), 1);
     }
@@ -86,16 +104,34 @@ mod tests {
     #[test]
     fn test_empty_rejected_aaa() {
         let mut g = GameEngine::new("My Game");
-        let u = Unit { id: "x".into(), name: "".into(), unit_type: "a".into(), health: 1, attack: 1 };
+        let u = Unit {
+            id: "x".into(),
+            name: "".into(),
+            unit_type: "a".into(),
+            health: 1,
+            attack: 1,
+        };
         assert!(g.add_unit(u).is_err());
     }
 
     #[test]
     fn test_duplicate_rejected_aaa() {
         let mut g = GameEngine::new("My Game");
-        let u = Unit { id: "x".into(), name: "X".into(), unit_type: "a".into(), health: 1, attack: 1 };
+        let u = Unit {
+            id: "x".into(),
+            name: "X".into(),
+            unit_type: "a".into(),
+            health: 1,
+            attack: 1,
+        };
         g.add_unit(u).unwrap();
-        let u2 = Unit { id: "x".into(), name: "X".into(), unit_type: "a".into(), health: 1, attack: 1 };
+        let u2 = Unit {
+            id: "x".into(),
+            name: "X".into(),
+            unit_type: "a".into(),
+            health: 1,
+            attack: 1,
+        };
         assert!(g.add_unit(u2).is_err());
     }
 }
