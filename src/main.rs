@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-0ad — RTS game-state CLI.
 //!
 //! Commands:

@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-0ad: real-time strategy game model.
 //!
 //! Real implementation: units, resources, battles, validation.
