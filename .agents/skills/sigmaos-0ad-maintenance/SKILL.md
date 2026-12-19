@@ -1,6 +1,6 @@
 ---
 name: sigmaos-0ad-maintenance
-description: Maintain SigmaOS-0ad (system): real-time strategy game model.
+description: "Maintain SigmaOS-0ad (system): real-time strategy game model."
 ---
 
 # SigmaOS-0ad Maintenance & Parity Skill
