@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** GitHub description is a placeholder; component scope remains unclassified.
+- **Description:** real-time strategy game model.
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-0ad` · Version `0.1.0` · Kind `game_engine` · Category `Games`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

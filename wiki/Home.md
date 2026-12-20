@@ -1,6 +1,6 @@
 # SigmaOS-0ad
 
-GitHub description is a placeholder; component scope remains unclassified.
+real-time strategy game model.
 
 ## Overview
 
