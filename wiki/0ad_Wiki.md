@@ -4,7 +4,7 @@ real-time strategy game model
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-0ad`
 - **Maturity:** Implemented
 - **Language:** rust
 
