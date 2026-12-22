@@ -3,7 +3,7 @@ name = "sigmaos_0ad"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS 0ad component SigmaOS-native component"
+description = "real-time strategy game model."
 
 [lib]
 name = "sigmaos_0ad"
